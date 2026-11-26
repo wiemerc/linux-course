@@ -49,7 +49,12 @@
 == Aufbau des Kurses / Vorkenntnisse
 [.step]
 * Kurs für alle, die zum Linux "Power User" werden wollen
-* Theorie und praktische Übungen mit einer virtuellen Maschine (https://www.virtualbox.org/[_VirtualBox_])
+ifeval::["{variant}" == "mvhs"]
+* Theorie und praktische Übungen in einer virtuellen Maschine (https://www.virtualbox.org/[_VirtualBox_])
+endif::[]
+ifeval::["{variant}" == "allianz"]
+* Theorie und praktische Übungen (eigenes Linux-System / EC2-Instanz)
+endif::[]
 * mehr Anwender- und weniger Administratorsicht
 * Kurs behandelt Linux, ein Teil der Inhalte sind aber auch für macOS (oder andere Unix-Varianten) anwendbar.
 * Unterlagen decken mehr Inhalte ab als der Kurs.
@@ -74,6 +79,7 @@
 9. Container
 
 
+ifeval::["{variant}" == "mvhs"]
 <<<
 == Über mich
 [.step]
@@ -82,8 +88,10 @@
 * sehr viel Erfahrung mit Unix und Linux
 * arbeite bei der Allianz Technology im Bereich Cloud-Infrastruktur / DevOps
 * Mastodon: https://mastodon.social/@wiemerc0x32 / GitHub: https://github.com/wiemerc
+endif::[]
 
 
+<<<
 == Linux für Power User
 1. **Allgemeines**
 2. Arbeiten mit der Shell
@@ -194,9 +202,9 @@ image::linux-architecture.de.svg[width=1400, align="center"]
 <<<
 == Dateisystem -  wichtige Verzeichnisse
 // @startmindmap
-// !theme reddress-lightblue
 // <style>
 // mindmapDiagram {
+//   BackgroundColor transparent
 //   node {
 //     FontSize 30
 //   }
@@ -210,43 +218,43 @@ image::linux-architecture.de.svg[width=1400, align="center"]
 //   Margin 20
 // }
 // </style>
-// 
+
 // legend right
-//   | <#00bfff>               | persistent |
-//   | <#32cd32>               | nicht persistent |
+//   | <#99E6FF>               | persistent |
+//   | <#ADEBAD>               | nicht persistent |
 // endlegend
-// 
+
 // + **/**
-// 
-// ++[#00bfff] **/usr**
-// +++[#00bfff] **/usr/bin**: Programme für Benutzer (/bin verlinkt darauf)
-// +++[#00bfff] **/usr/sbin**: Programme für das System (/sbin verlinkt darauf)
-// +++[#00bfff] **/usr/lib**: Programmbibliotheken (/lib verlinkt darauf)
-// +++[#00bfff] **/usr/local**: gleiche Hierarchie wie unter /usr, nur unabhängig von der Distro
-// 
-// ++[#00bfff] **/etc**: systemweite Konfigurationsdateien
-// 
-// ++[#00bfff] **/opt**: Programmpakete unabhängig von der Distro
-// 
-// ++[#00bfff] **/home**: Heimatverzeichnisse der Benutzer
-// +++[#00bfff] **/home/<Benutzer>/.local**: gleiche Hierarchie wie unter /usr, nur pro Benutzer
-// +++[#00bfff] **/home/<Benutzer>/.config**: Konfigurationsdateien pro Benutzer (teilweise)
-// 
-// ++[#00bfff] **/root**: Heimatverzeichnis von root
-// 
-// ++[#00bfff] **/boot**: Kernel und zugehörige Dateien
-// 
-// ++[#00bfff] **/var**: variable Daten von Programmen
-// +++[#00bfff] **/var/log**: Logdateien
-// +++[#00bfff] **/var/tmp**: temporäre Dateien (werden nicht gelöscht)
-// 
-// ++[#32cd32] **/tmp**: temporäre Dateien (werden möglicherweise beim Booten gelöscht)
-// 
-// ++[#32cd32] **/dev**: Gerätedateien
-// 
-// ++[#32cd32] **/run**: Laufzeitinformationen des Systems (z. B. Locks oder Sockets von Daemons)
-// 
-// ++[#32cd32] **/proc**: Infos über das System und die Prozesse
+
+// ++[#99E6FF] **/usr**
+// +++[#99E6FF] **/usr/bin**: Programme für Benutzer (/bin verlinkt darauf)
+// +++[#99E6FF] **/usr/sbin**: Programme für das System (/sbin verlinkt darauf)
+// +++[#99E6FF] **/usr/lib**: Programmbibliotheken (/lib verlinkt darauf)
+// +++[#99E6FF] **/usr/local**: gleiche Hierarchie wie unter /usr, nur unabhängig von der Distro
+
+// ++[#99E6FF] **/etc**: systemweite Konfigurationsdateien
+
+// ++[#99E6FF] **/opt**: Programmpakete unabhängig von der Distro
+
+// ++[#99E6FF] **/home**: Heimatverzeichnisse der Benutzer
+// +++[#99E6FF] **/home/<Benutzer>/.local**: gleiche Hierarchie wie unter /usr, nur pro Benutzer
+// +++[#99E6FF] **/home/<Benutzer>/.config**: Konfigurationsdateien pro Benutzer (teilweise)
+
+// ++[#99E6FF] **/root**: Heimatverzeichnis von root
+
+// ++[#99E6FF] **/boot**: Kernel und zugehörige Dateien
+
+// ++[#99E6FF] **/var**: variable Daten von Programmen
+// +++[#99E6FF] **/var/log**: Logdateien
+// +++[#99E6FF] **/var/tmp**: temporäre Dateien (werden nicht gelöscht)
+
+// ++[#ADEBAD] **/tmp**: temporäre Dateien (werden möglicherweise beim Booten gelöscht)
+
+// ++[#ADEBAD] **/dev**: Gerätedateien
+
+// ++[#ADEBAD] **/run**: Laufzeitinformationen des Systems (z. B. Locks oder Sockets von Daemons)
+
+// ++[#ADEBAD] **/proc**: Infos über das System und die Prozesse
 // @endmindmap
 image::file-system-hierarchy.de.svg[width=1200, align="center"]
 
@@ -258,7 +266,7 @@ image::file-system-hierarchy.de.svg[width=1200, align="center"]
 * Zusätzlich gibt es auch System-Benutzer für verschiedene Zwecke, z. B. Dämonen.
 * Benutzer werden durch ihren eindeutigen Namen und systemintern durch eine (normalerweise) eindeutige Nummer identifiziert => _User Identifier_ (UID)
 * besitzen jeweils ein eigenes Heimatverzeichnis (_Home Directory_), normalerweise unter `/home` (oder `/Users` auf macOS)
-* werden entweder in den Dateien `/etc/passwd` und `/etc/shadow` oder in einem Verzeichnisdienst wie LDAP verwaltet
+* werden entweder in den Dateien `/etc/passwd` und `/etc/shadow` oder in einem Verzeichnisdienst wie LDAP oder Active Directory verwaltet
 * sind mindestens Mitglied einer Gruppe => primäre Gruppe
 * können in weiteren (Limit ist meistens 65536) Gruppen Mitglied sein (in `/etc/group` oder in einem Verzeichnisdienst konfiguriert)
 * Spezieller Benutzer: _root_ mit der UID 0, Administrator, hat (normalerweise) Vollzugriff auf das System
@@ -268,16 +276,26 @@ image::file-system-hierarchy.de.svg[width=1200, align="center"]
 == Gruppen
 [.step]
 * werden durch ihren eindeutigen Namen und systemintern durch eine (normalerweise) eindeutige Nummer identifiziert => _Group Identifier_ (GID)
-* werden entweder in der Datei `/etc/group` oder in einem Verzeichnisdienst wie LDAP verwaltet
+* werden entweder in der Datei `/etc/group` oder in einem Verzeichnisdienst verwaltet
 * Lokale Gruppen (in `/etc/group` verwaltet) können nur Benutzer, *nicht* andere Gruppen enthalten.
 
 
 <<<
+ifeval::["{variant}" == "mvhs"]
 == Übung: Arbeiten mit der VM
 **Aufgaben:**
 [.step]
 // TODO: VM einrichten
 * Geben Sie den Befehl `id` ein. Welche Ausgabe bekommen Sie?
+endif::[]
+ifeval::["{variant}" == "allianz"]
+== Übung: Zugriff auf das Linux-System
+**Aufgaben:**
+[.step]
+* Logge dich in dein Linux-System (z. B. WSL) auf dem üblichen Weg ein.
+* Wenn du den Shell-Prompt siehst, gib den Befehl `id` ein. Welche Ausgabe bekommst du?
+* Überprüfe ob du auf den Rechner zugreifen kannst, den wir für manche Übüngen verwenden: Gib den Befehl `ssh level1@malbox.azd-abs-sbx-fx5td-gvwfrdsffm4.ec1.aws.aztec.cloud.allianz` ein (oder kopiere den Befehl aus den Unterlagen) und logge dich mit dem Passwort `level1` ein.
+endif::[]
 
 
 <<<
@@ -310,7 +328,7 @@ image::file-system-hierarchy.de.svg[width=1200, align="center"]
 * Aufgaben können durch Skripte automatisiert werden.
 * Dokumentation von Aufgaben ist einfacher als bei einer GUI.
 * Arbeiten auf entfernten, über das Netzwerk verbundenen Rechnern, ist einfacher.
-* https://www.youtube.com/watch?v=0PxTAn4g20U
+* https://app.safeshare.tv/watch/390057b9-0874-4299-a465-1352fb49674a
 
 
 <<<
@@ -336,23 +354,23 @@ image::command-syntax.de.svg[width=1200, align="center"]
 ** Befehl / Programm / Skript wird mit Pfad angegeben.
 ** Befehl / Programm / Skript wird ohne Pfad angegeben und im _Suchpfad_  = Liste von Verzeichnissen mit Programmen / Befehlen / Skripten gesucht (Umgebungsvariable `PATH`).
 * Shell führt nicht eingebaute Befehle / Programme / Skripte als separate Prozesse aus.
-* Befehle / Programme / Skripte setzen beim Beenden den _Exit Status_ (Erfolg / Fehler) => spezielle Variable `$?`, 0 bedeutet Erfolg, > 0 bedeutet Fehler (die genauen Werte sind abhängig vom Befehl / Programm / Skript).
-* Laufende Befehle / Programm / Skripte können mit Ctrl-c beendet werden.
+* Befehle / Programme / Skripte setzen beim Beenden den _Exit Status_ (Erfolg / Fehler) => spezielle Variable `$?`. 0 bedeutet Erfolg, Werte > 0 bedeuten einen Fehler (die genauen Werte sind abhängig vom Befehl / Programm / Skript).
+* Laufende Befehle / Programm / Skripte können (meistens) mit Ctrl-c beendet werden.
 * Shell beenden: Ctrl-d (oder `exit`)
 
 
 <<<
 == Shell-Historie
 [.step]
-* Shell "merkt" sich ausgeführte Befehlszeilen (optional auch dauerhaft in einer Datei) => _Shell-Historie_
+* Shell "merkt" sich ausgeführte Befehlszeilen (optional auch dauerhaft in einer Datei bzw. einer SQLite-Datenbank (nur Zsh mit dem https://github.com/larkery/zsh-histdb[_zsh-histdb_]-Plugin)) => _Shell-Historie_
 * Blättern in der Historie: Pfeiltasten nach oben / unten
-* Suchen in der Historie: Ctrl-r
-* Befehlszeile aus der Historie vervollständigen (nur Zsh): Anfang eingeben + Pfeiltaste nach oben
+* Inkrementell in der Historie suchen: Ctrl-r und anfangen zu tippen
+* Befehlszeile vervollständigen (nur Zsh): Anfang eingeben + Pfeiltaste nach oben
 
 
 <<<
 == Editieren der Befehlszeile
-[text-left]
+[.text-left]
 Eingegebene oder aus der Historie zurückgeholte Befehlszeilen lassen sich editieren. Angegeben sind die Standard-Tastenkombinationen in Bash und Zsh, lassen sich ändern.
 
 [cols="3,1"]
@@ -397,30 +415,30 @@ diff <(grep bla datei1) <(grep blub datei2)
 == Wildcards (1)
 [.step]
 * In der Shell kann mit unvollständigen Datei- und Verzeichnisnamen gearbeitet werden => Suchmuster oder _Wildcards_ (auch _Globbing_ genannt)
-* werden von der Shell und nicht von den Befehlen ausgewertet
 * Beispiel: `*.txt` => alle Dateien, die mit `.txt` enden
-* icon:exclamation-circle[] Maximale Länge der Befehlszeile (2MB) beachten!
+* Wildcards werden von der Shell und nicht von den Befehlen ausgewertet => Wenn sehr viele Dateien von einem Wildcard-Ausdruck getroffen werden kann die maximale Länge der Befehlszeile (2MB) erreicht werden.
 
 
 <<<
 == Wildcards (2)
+[cols="1,2"]
 |===
 | Syntax | Bedeutung
 
-| `?` | ein beliebiges Zeichen
-| `*` | eine beliebige Anzahl von Zeichen
+| `?` | ein beliebiges Zeichen ausser dem Punkt (um versteckte Dateien / Verzeichnisse nicht zu treffen)
+| `*` | eine beliebige Anzahl von Zeichen ausser dem Punkt
 | `[xyz]` |  eines mehrerer möglicher Zeichen, z. B. die Buchstaben x, y oder z
 | `[a-e]` | Bereich von Zeichen, z. B. die Buchstaben a bis e
 | `+[[:alpha:]]+`, `+[[:digit:]]+` | Zeichenklassen, z. B. Buchstaben oder Ziffern
 | `+*.{jpg,png}+` | Alternativen, z. B. alle Dateien, die entweder auf `.jpg` oder auf `.png` enden
-| `+!(*.txt)+` (Bash mit der Option `extglob`) bzw. `^*.txt` (Zsh mit der Option `extendedglob`) | Negierung, z. B. alle Dateien, die nicht auf `.txt` enden
+| `+!(*.txt)+` (Bash) / `^*.txt` (Zsh) | Negierung, z. B. alle Dateien, die nicht auf `.txt` enden (mit den Optionen `extglob` (Bash) bzw. `extendedglob` (Zsh))
 |===
 
 
 <<<
 == Quoting / Escaping
 [.step]
-* Die meisten Sonderzeichen haben in der Shell (https://tldp.org/LDP/abs/html/special-chars.html[hier] die vollständige Liste für die Bash) eine besondere Bedeutung.
+* Die meisten Sonderzeichen (https://tldp.org/LDP/abs/html/special-chars.html[hier] die vollständige Liste für die Bash) haben in der Shell eine besondere Bedeutung.
 * zwei Möglichkeiten wenn man sie "normal" verwenden will:
 [.step]
 ** in (einfache oder doppelte) Anführungszeichen setzen (_Quoting_)
@@ -446,11 +464,11 @@ diff <(grep bla datei1) <(grep blub datei2)
 == Konfigurationsdateien
 [.step]
 * Dateien mit einer Standard-Konfiguration liegen in `/etc` (ohne den führenden Punkt), Dateien mit der benutzerspezifischen Konfiguration liegen im Heimatverzeichnis des Benutzers.
-* zwei verschiedene (relevante) Dateien:
+* drei verschiedene (relevante) Dateien:
 [.step]
 ** `.profile` / `.bash_profile` / `.zprofile` für _Login_-Shells (beim Einloggen in der Desktop-Umgebung oder über SSH / `sudo`): Setzen von Umgebungsvariablen (werden an die interaktiven Shells vererbt) und einmaliges Starten von Programmen beim Einloggen
 ** `.bashrc` / `.zshrc` für _interaktive_ Shells (**nicht** in Skripten): Setzen von Shell-Optionen, Definition von Aliasen und Funktionen, Konfigurieren des Shell-Prompts
-** `.zshenv` für _alle_ Shells (nur Zsh): Setzen von Umgebungsvariablen, die man immer haben möchte
+** `.zshenv` für _alle_ Shells (nur Zsh): Setzen von Umgebungsvariablen, die man immer (auch in Skripten) haben möchte
 
 
 <<<
@@ -511,7 +529,7 @@ alias ll='ls -l'  <5>
 ** sind (kurze) Hilfeseiten zu allen auf einem System vorhandenen Befehlen, Konfigurationsdateien, Bibliotheks- und Systemroutinen
 ** sind in verschiedene Kapitel (Sections) aufgeteilt (1: Befehle, 2: Systemroutinen, 3: Bibliotheksroutinen, 5: Konfigurationsdateien)
 ** Aufruf mit `man [Kapitel] <Titel>`, Durchsuchen mit `man -k <Begriff>`
-* Google, ChatGPT, GitHub Copilot..., evtl. auch in der Shell integriert, z. B. https://github.com/loiccoyle/zsh-github-copilot oder https://github.com/sigoden/aichat
+* Google, Stack Exchange, Claude Code, ChatGPT, GitHub Copilot..., evtl. auch in der Shell integriert, z. B. https://github.com/loiccoyle/zsh-github-copilot oder https://github.com/sigoden/aichat
 * Cheat Sheets, z. B. https://cheat.sh/ oder https://tldr.sh/
 
 
@@ -545,7 +563,7 @@ alias ll='ls -l'  <5>
 | aktuelles Verzeichnis anzeigen (wenn es nicht im Shell-Prompt steht) | `pwd`
 | in das Heimatverzeichnis / ein bestimmtes Verzeichnis wechseln | `cd` / `cd <Verzeichnis>`
 | Dateien und Verzeichnisse (mit allen Informationen / _Metadaten_) auflisten | `ls -l` bzw. `ls -l <Verzeichnis>` (oder mit dem Alias `ll`)
-| umgekehrt sortiert nach Datum der letzten Änderung auflisten (neueste zuletzt) | `ls -lrt`
+| umgekehrt sortiert nach Zeitpunkt der letzten Änderung auflisten (neueste zuletzt) | `ls -lrt`
 | versteckte Dateien / Verzeichnisse auflisten | `ls -la`
 | Informationen über das Verzeichnis selber und nicht den Inhalt anzeigen | `ls -ld <Verzeichnis>`
 |===
@@ -573,7 +591,7 @@ image::file-metadata.de.svg[width=1200, align="center"]
 [.step]
 ** harte Links: zusätzlicher Name für eine bestehende Datei (beide Namen verweisen auf die gleiche Inode), harte Links sind nur innerhalb eines Dateisystems und nur für Dateien möglich, Ausnahmen sind `.` und `..` und macOS), sind nur durch die Anzahl der Links erkennbar
 ** weiche (symbolische) Links: spezielle Datei, die den Pfad (absolut oder relativ) zum Ziel enthält
-* versteckte Dateien / Verzeichnisse: beginnen mit einem Punkt, werden nur mit `ls -a` angezeigt (Konvention von Shells und Programmen)
+* versteckte Dateien / Verzeichnisse: beginnen mit einem Punkt, werden nur mit `ls -a` angezeigt und von `?` und `*` nicht getroffen (Konvention von Shells und Programmen)
 * Gerätedateien / Devices: dienen zum Zugriff auf Hardware wie Festplatten (befinden sich im Verzeichnis `/dev`)
 * Pipes und Sockets: sind ein Mittel zur Kommunikation zwischen Prozessen (nicht zu verwechseln mit den Sockets zur Netzwerkkommunikation)
 
@@ -595,7 +613,7 @@ image::file-metadata.de.svg[width=1200, align="center"]
 <<<
 == Zugriffsrechte (1)
 [.step]
-* separate Zugriffsrechte (auch _Mode_ genannt) für den Besitzer einer Datei / eines Verzeichnisses (_User_), die Gruppe (_Group_) und sonstige Benutzer (_Other_)
+* separate Zugriffsrechte / Berechtigungen (auch _Mode_ genannt) für den Besitzer einer Datei / eines Verzeichnisses (_User_), die Gruppe (_Group_) und sonstige Benutzer (_Other_)
 * drei unterschiedliche Rechte, als Buchstabe oder als Zahl (Wertigkeit des entsprechenden Bits) dargestellt:
 +
 |===
@@ -605,19 +623,19 @@ image::file-metadata.de.svg[width=1200, align="center"]
 |===
 
 * Zusätzlich gibt es auch noch die Flags SUID (4, s), SGID (2, s) und Sticky (1, t), siehe Folie _Bedeutung der Flags_.
-* Angabe der Zugriffsrechte mit Buchstaben bei `chmod`: 3 Gruppen, jeweils die Kombination der Rechte und Flags für User, Group und Other, siehe Beispiele unten
+* Symbolische Darstellung (mit Buchstaben) - `chmod`-Syntax: 3 Gruppen, jeweils die Kombination der Rechte und Flags für den Besitzer, die Gruppe und sonstige Benutzer, siehe Beispiele unten
 
 
 <<<
 == Zugriffsrechte (2)
 [.step]
-* Ausgabe von `ls -l`: 3 Gruppen, jeweils die Kombination der Rechte für User, Group und Other, Minuszeichen stehen für nicht vorhandene Rechte, gesetzte Flags stehen an der Stelle des Ausführrechts, siehe Beispiele unten
+* Symbolische Darstellung - `ls -l`-Syntax: 3 Gruppen, jeweils die Kombination der Rechte für den Besitzer, die Gruppe und sonstige Benutzer, Minuszeichen stehen für nicht vorhandene Rechte, gesetzte Flags stehen an der Stelle des Ausführrechts, siehe Beispiele unten
 * numerische Darstellung der Zugriffsrechte: 4 Zahlen zwischen 0 und 7 (oktal)
 [.step]
-** 2. bis 4. Zahl = Summe der Rechte für User, Group und Other
+** 2. bis 4. Zahl = Summe der Rechte für den Besitzer, die Gruppe und sonstige Benutzer
 ** 1. Zahl = Summe der Flags
 * Berechtigungen werden im Gegensatz zu Windows nicht vererbt, sondern werden über eine numerische Maske (die sogenannte _umask_) festgelegt, die bestimmt, welche Rechte neue Dateien / Verzeichnisse **nicht** bekommen sollen (Default-Wert ist 0022 oder 0002) => Wert der Maske wird von 0666 (Dateien) bzw. 0777 (Verzeichnisse) abgezogen.
-* Zusätzlich zu den Berechtigungen für User, Group und Other können feingranularere Berechtigungen (für weitere Benutzer und Gruppen) mit Hilfe von https://www.redhat.com/en/blog/linux-access-control-lists[_Access Control Lists_] (ACLs) vergeben werden (wie bei Windows).
+* Zusätzlich zu den Berechtigungen für den Besitzer, die Gruppe und sonstige Benutzer können feingranularere Berechtigungen (für weitere Benutzer und Gruppen) mit Hilfe von https://www.redhat.com/en/blog/linux-access-control-lists[_Access Control Lists_] (ACLs) vergeben werden (wie bei Windows).
 
 
 <<<
@@ -625,7 +643,7 @@ image::file-metadata.de.svg[width=1200, align="center"]
 |===
 | Besitzer / Gruppe ändern (Besitzer: nur Root, Gruppe: nur der Besitzer, der auch Mitglied der neuen Gruppe sein muss oder Root) | `chown <Benutzer> <Datei / Verzeichnis>` / `chgrp <Gruppe> <Datei / Verzeichnis>`
 | Rechte ändern (nur der Besitzer oder Root), Rechte können mit Buchstaben oder numerisch angegeben werden, siehe unten | `chmod <Rechte> <Datei / Verzeichnis>`
-| Zugriffsrechte (auch) numerisch anzeigen | `stat <Datei / Verzeichnis>`
+| Zugriffsrechte (auch) numerisch anzeigen | `stat <Datei / Verzeichnis>` oder `lsd`
 | umask anzeigen / ändern | `umask [Wert]`
 |===
 
@@ -662,7 +680,7 @@ image::file-metadata.de.svg[width=1200, align="center"]
 |===
 |
 --
-image::file-metadata-content.de.svg[width=800, align="center"]
+image::file-metadata-content.de.svg[width=800, align="left"]
 --
 
 |
@@ -671,7 +689,7 @@ image::file-metadata-content.de.svg[width=800, align="center"]
 * Für jede Datei / jedes Verzeichnis gibt es eine sogenannte _Inode_ (systeminterne Datenstruktur, grüne und blaue Kästchen) mit einer pro Dateisystem eindeutigen Nummer.
 * Die Inodes enthalten die Metadaten und verweisen auf den eigentlichen Inhalt der Datei / des Verzeichnisses (graue Kästchen).
 * Inhalt eines Verzeichnisses: Zuordnung von Dateinamen zu Inode-Nummern => Name ist **nicht** Teil der Metadaten. +
-=> Umbenennen / Löschen einer Datei / eines Verzeichnisses ändert die Modification Time des übergeordneten Verzeichnises. +
+=> Umbenennen / Löschen einer Datei / eines Verzeichnisses ändert das übergeordnete Verzeichnis. +
 => Man braucht dafür **keine** Schreibrechte auf die Datei, nur auf das Verzeichnis.
 --
 |===
@@ -679,7 +697,7 @@ image::file-metadata-content.de.svg[width=800, align="center"]
 
 <<<
 == Bedeutung der Zugriffsrechte
-[cols="1,2,2"]
+[cols="1,2,3"]
 |===
 | Recht | Datei | Verzeichnis
 
@@ -691,7 +709,7 @@ image::file-metadata-content.de.svg[width=800, align="center"]
 
 <<<
 == Bedeutung der Flags
-[cols="1,2,2"]
+[cols="1,2,3"]
 |===
 | Flag | Ausführbare Datei | Verzeichnis
 
@@ -706,7 +724,7 @@ image::file-metadata-content.de.svg[width=800, align="center"]
 [.step]
 * Alle Dateien und Verzeichnisse besitzen drei unterschiedliche Zeitstempel:
 +
-[cols="1,3,1"]
+[cols="1,4,1"]
 |===
 | Zeitstempel | Bedeutung | `ls`-Befehl
 
@@ -762,7 +780,7 @@ icon:warning[] `cp` und `mv` überschreiben existierende Dateien ohne Nachfrage!
 == Wichtige Befehle - Dateien / Verzeichnisse kopieren (`cp`) (2)
 |===
 | Inhalt eines Verzeichnisses in ein bestehendes Verzeichnis kopieren | `cp -r bla/. blub/` | einschliesslich versteckter Dateien / Verzeichnisse
-| Verzeichnis sichern oder "archivieren" | `cp -a bla bla.bak` | Besitzer, Gruppe, Zugriffsrechte, Zeitstempel und Links bleiben erhalten.
+| Verzeichnis sichern oder "archivieren" | `cp -a bla bla.bak` | Besitzer, Gruppe, Zugriffsrechte, Flags, Zeitstempel und Links bleiben erhalten.
 | existierende Dateien nur überschreiben wenn sie älter sind | `cp -u ...` |
 |===
 
@@ -770,7 +788,7 @@ icon:warning[] `cp` und `mv` überschreiben existierende Dateien ohne Nachfrage!
 <<<
 == Wichtige Befehle - Dateien / Verzeichnisse umbenennen / verschieben (`mv`)
 |===
-| einzelne Dateien / Verzeichnisse umbenennen | `mv bla.txt blub.txt` | Ziel darf nicht existieren.
+| einzelne Dateien / Verzeichnisse umbenennen | `mv bla.txt blub.txt` | Ziel darf nicht existieren (oder es wird überschrieben).
 | Datei(en) / Verzeichnis(se) in ein Verzeichnis verschieben | `mv bla.txt blub/ huhu/` | Zielverzeichnis muss existieren.
 | Inhalt eines Verzeichnisses in ein Verzeichnis verschieben | `mv bla/* blub/` | Zielverzeichnis muss existieren, versteckte Dateien / Verzeichnisse mit `bla/.*`
 |===
@@ -828,7 +846,7 @@ icon:warning[] Bei einem symbolischen Link mit einem **relativen** Pfad als Ziel
 <<<
 == Wichtige Befehle - Dateien / Verzeichnisse finden (`find`)
 [.step]
-* `find` such Dateien / Verzeichnisse nach verschiedensten Kriterien (Name, Grösse, Berechtigungen) in einem oder mehreren Verzeichnis(sen), einschliesslich aller Unterverzeichnisse (rekursiv).
+* `find` sucht Dateien / Verzeichnisse nach verschiedensten Kriterien (Name, Grösse, Berechtigungen...) in einem oder mehreren Verzeichnis(sen), einschliesslich aller Unterverzeichnisse (rekursiv).
 * kann für jede Datei / jedes Verzeichnis Aktionen ausführen
 * allgemeine Syntax: `find <Startverzeichnis(se)> <Suchkriterien> <Aktionen>`
 
@@ -839,9 +857,9 @@ icon:warning[] Bei einem symbolischen Link mit einem **relativen** Pfad als Ziel
 sind standardmässig und-verknüpft, können mit `-o` oder-verknüpft werden
 
 |===
-| Name (auch mit Wildcards) | `-name`
-| Änderungsdatum | `-mtime`
-| Grösse | `-size`
+| Name (auch mit Wildcards) / ohne Gross- / Kleinschreibung zu beachten | `-name` / `-iname`
+| Änderungszeitpunkt| `-mtime`
+| Grösse (`c` = Bytes, `k` / `M` / `G` = Kibi- / Mebi- / Gibibytes) | `-size`
 | Typ (Datei = `f`, Verzeichnis = `d`, ...) | `-type`
 | Berechtigungen (numerisch) | `-perm`
 | Besitzer | `-user`
@@ -935,9 +953,9 @@ icon:warning[] Bestehende Dateien werden ohne Nachfrage überschrieben!
 <<<
 == Übung: Schnitzeljagd
 [.text-left]
-Diese Übung ist eine Art Schnitzeljagd (oder auch ein https://de.wikipedia.org/wiki/Capture_the_Flag#Computersicherheit[_Capture the Flag_]-Spiel). Das Spiel besteht aus 5 Stufen. In jeder Stufe geht es darum, ein oder mehrere Geheimnis(se) in Form von Strings zu finden. Das Spiel befindet sich auf dem Server TODO mit einem Benutzer _levelx_ pro Stufe. Auf dem Server muss man sich mit SSH einloggen (z. B. mit Putty), das Passwort ist der Benutzername. Im Heimatverzeichnis des jeweiligen Benutzers gibt es eine Datei `README.txt` mit einer (kurzen) Anleitung, die auch nach dem Einloggen angezeigt wird.
+Diese Übung ist eine Art Schnitzeljagd (oder auch ein https://de.wikipedia.org/wiki/Capture_the_Flag#Computersicherheit[_Capture the Flag_]-Spiel). Das Spiel besteht aus 5 Stufen. In jeder Stufe geht es darum, ein oder mehrere Geheimnis(se) in Form von Strings zu finden. Das Spiel befindet sich auf dem Server malbox.azd-abs-sbx-fx5td-gvwfrdsffm4.ec1.aws.aztec.cloud.allianz mit einem Benutzer _levelx_ pro Stufe. Auf dem Server muss man sich mit SSH einloggen (z. B. mit Putty), das Passwort ist der Benutzername. Im Heimatverzeichnis des jeweiligen Benutzers gibt es eine Datei `README.txt` mit einer (kurzen) Anleitung, die auch nach dem Einloggen angezeigt wird.
 
-// TODO: Lesbare Geheimnisse?
+// TODO: Geheimnisse als Passwoerter fuer den naechsten Level
 
 [.text-left]
 **Aufgabe:** Lösen Sie die Level 1 bis 3.
@@ -963,7 +981,7 @@ Viel Spass! Lust auf mehr? https://overthewire.org/wargames/
 [.step]
 * sind Programme, die vom System ausgeführt werden oder auf ihre Ausführung / ein Ereignis warten
 * besitzen (zu einem bestimmten Zeitpunkt) eindeutige Nummern => _Process Identifier_ (PID)
-* haben immer einen Eltern-Prozess, von dem sie bestimmte Eigenschaften und Objekte (wie geöffnete Dateien und Umgebungsvariablen) erben => Baumstruktur
+* haben immer einen Eltern-Prozess (ausser der oberste Prozess), von dem sie bestimmte Eigenschaften und Objekte (wie geöffnete Dateien und Umgebungsvariablen) erben => Baumstruktur
 * Wurzel des Baumes ist der `systemd`-Prozess (oder `init` / `launchd`) mit der PID 1 (wird vom System beim Booten gestartet).
 * werden vom _Scheduler_ verwaltet und abwechselnd dem Prozessor / den Prozessoren bzw. den Prozessorkernen zugeteilt
 * sind immer einem Benutzer zugeordnet, dessen Rechte sie bekommen
@@ -974,11 +992,16 @@ Viel Spass! Lust auf mehr? https://overthewire.org/wargames/
 [.step]
 * besitzen standardmässig drei verschiedene Ein- / Ausgabekanäle, die sie vom Elternprozess erben: Standardeingabe (_stdin_), Standardausgabe (_stdout_), Standardfehlerausgabe (_stderr_)
 * können aus mehreren _Threads_ bestehen, die auf mehreren Prozessoren / Prozessorkernen parallel laufen können
+
+
+<<<
+== Prozesse (3)
+[.step]
 * Prozesse befinden sich immer in einem der folgenden Zustände:
 [.step]
 ** laufend \(R) => Prozess wird gerade ausgeführt oder ist bereit, ausgeführt zu werden (befindet sich in der Warteschlange, Anzahl der Prozesse in der Warteschlange ist die Last des Systems).
 ** unterbrechbar schlafend (S) => Prozess wartet auf ein Ereignis (z. B. Benutzereingabe, Netzwerk-IO oder Ablauf eines Timers) und kann durch Signale (siehe unten) aufgeweckt werden.
-** nicht unterbrechbar schlafend (D) => Prozess wartet auf die Beendigung einer Massenspeicher-IO-Operation.
+** nicht unterbrechbar schlafend (D) => Prozess wartet auf die Beendigung einer Plattenspeicher-IO-Operation.
 ** gestoppt (T, t) => Prozess wurde angehalten (durch Ctrl-z in der Shell oder von einem Debugger).
 ** _Zombie_ (Z) => Prozess ist beendet aber Informationen werden noch im Kernel gehalten (für den Elternprozess).
 
@@ -988,10 +1011,10 @@ Viel Spass! Lust auf mehr? https://overthewire.org/wargames/
 [.step]
 * RAM = der _Schreibtisch_ (von Programmen genutzter Speicher) + der Fussboden (freier Speicher, der als Cache genutzt wird): schnell erreichbar, aber klein
 * Plattenspeicher (Dateien, Swap-Bereich) = der _Aktenschrank_: riesig, aber jeder Gang dorthin dauert lange
-* Der Speicher ist in _Seiten_ (_Pages_, meist 4 KB) unterteilt = die _Blätter_. Sie liegen normalerweise entweder auf dem Schreibtisch oder sind in Ordnern im Aktenschrank abgeheftet.
+* Der Speicher ist in Seiten (_Pages_, meist 4 KB) unterteilt = die _Blätter_. Sie liegen normalerweise entweder auf dem Schreibtisch oder sind in Ordnern im Aktenschrank abgeheftet.
 * _Page Cache_ (ebenfalls im RAM) = Blätter, die auf dem Fussboden liegen, falls man sie nochmal braucht. Die CPU kann nur mit dem arbeiten, was auf dem Schreibtisch oder auf dem Fussboden liegt.
 * Jeder Prozess arbeitet so, als hätte er einen riesigen eigenen Schreibtisch (_virtueller Speicher_: 4 GB bei 32-Bit-Systemen, 256 TB bei 64-Bit-Systemen). Der Kernel entscheidet, welche Blätter tatsächlich auf dem echten Schreibtisch liegen.
-* (Major) _Page Fault_ = Zugriff auf ein Blatt, das weder auf dem Schreibtisch noch auf dem Fussboden liegt: Der Kernel holt es aus dem Aktenschrank, was sehr langsam ist.
+* (Major) _Page Fault_ = Zugriff auf ein Blatt, das weder auf dem Schreibtisch noch auf dem Fussboden liegt: Der Kernel holt es aus dem Aktenschrank = kopiert die Daten vom Plattenspeicher in das RAM, was sehr langsam ist.
 
 
 <<<
@@ -1000,8 +1023,8 @@ Viel Spass! Lust auf mehr? https://overthewire.org/wargames/
 * _Demand Paging_ = Blätter erst bei Bedarf holen: Programmcode und Daten werden seitenweise beim ersten Zugriff geladen. Ein grosses Programm startet schnell, weil der Grossteil nie auf dem Schreibtisch landet.
 * RAM ist voll: Zuerst werden die Blätter auf dem Fussboden weggeräumt, dann die am längsten nicht benutzten Blätter auf dem Schreibtisch. Was damit passiert hängt von der Art des Blatts ab:
 [.step]
-** Programmcode, unveränderte Daten im Cache => Blatt kann einfach weggeworfen werden, das Original liegt ja noch im Aktenschrank.
-** Geänderter Daten im Cache => Blatt wird zuerst in die Datei zurückgeschrieben.
+** Programmcode, unveränderte Daten => Blatt kann einfach weggeworfen werden, das Original liegt ja noch im Aktenschrank.
+** Geänderter Daten => Blatt wird zuerst in die Datei zurückgeschrieben.
 ** Geänderte Daten ohne Datei dahinter => Blatt wird in den _Swap_-Bereich ausgelagert = zusätzliche Kiste im Aktenschrank.
 * Sowohl RAM als auch der Swap-Bereich sind voll: Der https://medium.com/@msmkumar.eee/751cf7823de8[_OOM Killer_] beendet zwangsweise einen Prozess, der viel Speicher belegt, und gibt damit seinen ganzen Stapel Blätter frei.
 
@@ -1059,7 +1082,7 @@ Viel Spass! Lust auf mehr? https://overthewire.org/wargames/
 <<<
 == Prozesse - Wichtige Befehle (2)
 |===
-| Ausgabe mit einer sinnvolleren Liste von Attributen | `ps -e -o user,pid,ppid,lstart,state,vsz,rsz,%cpu,%mem,args` | Die verfügbaren Attribute sind in der Man Page aufgeführt, lässt sich auch mit `-u`, `-C` oder `-p` verwenden.
+| Ausgabe mit einer sinnvolleren Liste von Attributen | `ps -e -o user,pid,ppid,lstart, state,vsz,rsz,%cpu,%mem,args` | Die verfügbaren Attribute sind in der Man Page aufgeführt, lässt sich auch mit `-u`, `-C` oder `-p` verwenden.
 | alle Prozesse mit einem bestimmten String im Programmnamen auflisten | `pgrep -a <String>` |
 | alle Prozesse mit einem bestimmten String in der Kommandozeile (Programm + Argumente) auflisten | `pgrep -af <String>` |
 |===
@@ -1141,11 +1164,12 @@ mvhs         950       1 Fri Jan 16 10:59:45 2026 S  25796 14096  0.0  0.3 /usr/
 [cols="1,3,3"]
 |===
 
-| `-F` | nach festem String suchen | kann man weglassen wenn Suchstring nur aus Buchstaben und / oder Zahlen besteht
+| `-F` | nach fixem String suchen | kann man weglassen wenn Suchstring nur aus Buchstaben und / oder Zahlen besteht
 | `-P` | nach regulärem Ausdruck suchen | Regulärer Ausdruck ist ein PCRE, siehe Folie unten.
 | `-i` | Gross- / Kleinschreibung nicht beachten |
 | `-r` | Verzeichnis(se) rekursiv durchsuchen |
 | `-c` | nur die Anzahl der Treffer ausgeben |
+| `-o` | nur den gefundenen String ausgeben | manchmal sinnvoll wenn man nach einem regulärem Ausdruck sucht
 |===
 
 
@@ -1212,7 +1236,7 @@ $ perl -0777 -pi -e 's/<von>/<nach>/gs' <Datei>
 [.step]
 * oft der Schritt _Transformieren_ in einer Pipeline
 * entspricht `SELECT` in SQL
-* einzelne Spalte(n) mit festem Trennzeichen, Spalten-Index `n` startet mit 1, mehrere Spalten durch Komma trennen, Default-Trennzeichen ist bei `cut` der Tabulator bzw. sind bei `awk` _Whitespaces_ (Leerzeichen, Tabulatoren)
+* einzelne Spalte(n) mit festem Trennzeichen, Spalten-Index `n` startet mit 1, mehrere Indices durch Komma trennen, Default-Trennzeichen sind bei `cut` der Tabulator und _Whitespaces_ (Leerzeichen, Tabulatoren) bei `awk`
 +
 [source,sh]
 ----
@@ -1229,6 +1253,7 @@ $ perl -F<regulärer Ausdruck> -le 'BEGIN{$, = " "} print $F[<n>]'
 +
 [source,sh]
 ----
+$ grep -Po '<regulärer Ausdruck>'
 $ perl -nle '/(<regulärer Ausdruck>)/; print $1'
 ----
 
@@ -1263,7 +1288,7 @@ $ perl -nle '/(<regulärer Ausdruck>)/; print if $1 == <Zahl>'
 <<<
 == Sortieren - `sort`
 [.step]
-* sortiert die angegebene Datei oder die Standardeingabe, mit der kompletten Zeile als Schlüssel
+* sortiert die angegebene Datei oder die Standardeingabe, standardmässig mit der kompletten Zeile als Schlüssel
 * oft der letzte Schritt in einer Pipeline
 * entspricht `ORDER BY`, ggf. mit `DISTINCT` in SQL
 * Aufruf: `sort [Optionen] [Datei]`
@@ -1275,6 +1300,7 @@ $ perl -nle '/(<regulärer Ausdruck>)/; print if $1 == <Zahl>'
 | `-u` | nur unterschiedliche Zeilen / Werte ausgeben
 | `-r` | absteigend sortieren
 | `-n` | numerisch sortieren
+| `-h` | für Menschen lesbare Zahlen sortieren, z. B. 2k, 1M
 | `-t<Trennzeichen> -k<n>` | nach Spalte `n` (beginnend bei 1) sortieren, Spalten getrennt durch das angegebene Trennzeichen (Default: Whitespaces)
 |===
 
@@ -1321,8 +1347,8 @@ $ perl -nle '/(<regulärer Ausdruck>)/; print if $1 == <Zahl>'
 <<<
 == _Optional_: JSON (2)
 [.step]
-* JSON-Daten können mit Tools wie https://jqlang.org/[_jq_], https://www.duckdb.org/[_DuckDB_] und https://de.wikipedia.org/wiki/PowerShell[_Microsoft Powershell_] sowie mit allen gängigen Programmiersprachen gefiltert, umgewandelt und verarbeitet werden.
-* JSON + entsprechende Tools sind teilweise einfacher, lesbarer und robuster zu verwenden als unstrukturierter Text + Tools wie `grep`, `sed`, `awk` und `perl`.
+* JSON-Daten können mit Tools wie https://jqlang.org/[_jq_], https://github.com/kellyjonbrazil/jello[_jello_], https://www.duckdb.org/[_DuckDB_] und https://de.wikipedia.org/wiki/PowerShell[_Microsoft Powershell_] sowie mit allen gängigen Programmiersprachen gefiltert, umgewandelt und verarbeitet werden.
+* JSON + entsprechende Tools sind teilweise einfacher zu verwenden und führen zu lesbareren und robusteren Lösungen als unstrukturierter Text + Tools wie `grep`, `sed`, `awk` und `perl`.
 * Linux-Tools bieten zum Teil die Möglichkeit, ihre Ausgabe als JSON zu formatieren, die Ausgabe von vielen anderen Tools kann mit https://github.com/kellyjonbrazil/jc[`jc`] in JSON umgewandelt werden (auch bestimmte Dateien wie `/etc/passwd` werden unterstützt).
 
 
@@ -1330,26 +1356,22 @@ $ perl -nle '/(<regulärer Ausdruck>)/; print if $1 == <Zahl>'
 == _Optional_: Struktur von JSON
 [source,json]
 ----
-[ <1>
-    { <2>
-        "vorname": "Hansi", <3>
+[ <3>
+    { <1>
+        "vorname": "Hansi", <2>
         "nachname": "Müller",
         "telefonnummern": [ <4>
             {
                 "typ": "Arbeit",
                 "nummer": "+49 89 123456"
-            },
-            {
-                "typ": "Handy",
-                "nummer": "+49 176 123456"
             }
         ]
     }
 ]
 ----
-<1> Listen in eckigen Klammern, die einzelnen Elemente sind durch Komma getrennt
-<2> Objekte = Listen von Schlüssel-Wert-Paaren in geschweiften Klammern, die Paare sind wieder durch Komma getrennt
-<3> Schlüssel und Wert sind durch einen Doppelpunkt getrennt, Strings stehen in Anführungszeichen.
+<1> Objekte = Listen von Schlüssel-Wert-Paaren in geschweiften Klammern, die Paare sind durch Komma getrennt
+<2> Schlüssel und Wert sind durch einen Doppelpunkt getrennt, Strings stehen in Anführungszeichen.
+<3> Listen in eckigen Klammern, die einzelnen Elemente sind wieder durch Komma getrennt
 <4> Listen und Objekte können verschachtelt werden => hierarchische Datenstruktur
 
 
@@ -1377,7 +1399,7 @@ jc ls -l /usr/bin | duckdb -c "select sum(size) from read_json('/dev/stdin') whe
 **Aufgaben:**
 [.step]
 * Die Ausgabe von `journalctl` soll nach Logmeldungen von `systemd` gefiltert werden und die Anzahl dieser Meldungen soll ermittelt werden.
-* Die Logmeldungen sollen nach dem Programm gruppiert und die Anzahl pro Programm absteigend sortiert ausgegeben werden.
+* Die Logmeldungen sollen nach dem Programm / Identifier gruppiert und die Anzahl pro Programm absteigend sortiert ausgegeben werden.
 
 
 <<<
@@ -1438,21 +1460,24 @@ echo "x = $x"  <5>
 
 <<<
 == Variablen-Transformationen
-[cols="1,2"]
 |===
-| Teilstring extrahieren | `${<Variable>:<Position>:<Länge>}`, Position beginnt bei 1.
-| Suchen / Ersetzen | `${<Variable>/<nach>/<durch>}`
-| Länge eines Strings | `${#<Variable>}`
+| Transformation | Bash | Externer Befehl
+
+| Teilstring extrahieren, Position beginnt bei 1 | `${<Variable>:<Position>:<Länge>}` | `cut -c<Start>-<Ende> <<< "$<Variable>"`
+| Suchen / Ersetzen | `${<Variable>/<nach>/<durch>}` | `sed -e 's/<nach>/<durch>/' <<< "$<Variable>"`
+| in Grossbuchstaben umwandeln | `${<Variable>^^}` | `tr '[:lower:]' '[:upper:]' <<< "$<Variable>"`
+| in Kleinbuchstaben umwandeln | `${<Variable>,,}` | `tr '[:upper:]' '[:lower:]' <<< "$<Variable>"`
+| Länge des Strings | `${#<Variable>}` | `wc -c <<< "$<Variable>"`
 |===
 
 [.text-left]
-Die Variable wird dabei **nicht** verändert => Wert einer neuen Variablen zuweisen oder in einem Vergleich verwenden.
+Die Variable wird dabei **nicht** verändert => transformierten Wert einer Variablen (auch der gleichen) zuweisen oder in einem Vergleich verwenden.
 
 
 <<<
 == Kontrollstrukturen (1)
 [.step]
-* Verzweigungen führen abhängig von einer oder mehreren Bedingung(en) bestimme Anweisungen aus (einen Codeblock): `if` – `elif` - `else`
+* Verzweigungen führen abhängig von einer oder mehreren Bedingung(en) bestimme Anweisungen (einen Codeblock) aus: `if` – `elif` - `else`
 * Schleifen wiederholen bestimmte Anweisungen.
 * Es gibt zwei Arten von Schleifen in der Shell:
 [.step]
@@ -1563,14 +1588,13 @@ Zusätzlich zu den Vergleichen gibt es auch noch Tests, die Dateien / Verzeichni
 == Textausgabe
 [.step]
 * einfach: `echo`
-* komfortabler (mehr Möglichkeiten zur Formatierung), sicherer (bei Variablen, die mit `-` beginnen oder Backslashes enthalten) und portabler (gleiches Verhalten in allen Shells und auch auf macOS): `printf <Format-String> [<Liste von Variablen>]`
+* komfortabler (mehr Möglichkeiten zur Formatierung), sicherer (bei Variablen, die mit `-` beginnen oder Backslashes enthalten) und portabler (gleiches Verhalten in allen Shells / Unix-Varianten (auch macOS)): `printf <Format-String> [<Liste von Variablen>]`
 +
 |===
 
 | Wert einer Variablen ausgeben | `printf 'Hallo %s' $name`
 | wie oben, aber mit Zeilenumbruch am Ende | `printf 'Hallo %s\n' $name`
-| zwei Zahlen in jeweils 5 Zeichen breiten Spalten rechtsbündig ausgeben | `printf '%5d \| %5d\n' $x $y`
-// TODO: weitere Beispiele?
+| zwei Werte in Spalten mit fester Breiter links- bzw. rechtsbündig ausgeben | `printf '%-20s \| %7d\n' $stadt $einwohner
 |===
 
 
@@ -1597,16 +1621,9 @@ summe 5 6  <4>
 
 
 <<<
-== Beispiel 1 – Report für Verzeichnisse erstellen
+== Beispiel 1 - Report für Verzeichnisse erstellen
 [.step]
 * **Aufgabe**: Es soll für alle Unterverzeichnisse in einem Verzeichnis der belegte Plattenplatz und die Anzahl der Dateien ermittelt werden.
-* **Inhalte**:
-[.step]
-** Variablen
-** `for`-Schleifen
-** Verzweigungen
-** Tests
-** Kommandosubstitution
 
 
 <<<
@@ -1619,6 +1636,7 @@ summe 5 6  <4>
 
 
 cd $1  <2>
+
 for entry in *; do  <3>
 
 
@@ -1627,7 +1645,7 @@ for entry in *; do  <3>
 
 done
 ----
-<1> https://de.wikipedia.org/wiki/Shebang[_Shebang_-Zeile], die Linux mitteilt, dass das Skript mit der Bash ausgeführt werden soll.
+<1> https://de.wikipedia.org/wiki/Shebang[_Shebang_-Zeile], die dem Kernel mitteilt, dass das Skript mit der Bash ausgeführt werden soll => Skript kann wie ein Programm gestartet werden (nicht zwingend notwendig aber empfohlen).
 <2> Wechseln in das Verzeichnis, für das der Report erstellt werden soll. `$1` ist das erste Kommandozeilenargument des Skripts.
 <3> Schleife über alle Unterverzeichnisse und Dateien in dem Verzeichnis
 
@@ -1642,6 +1660,7 @@ done
 
 
 cd $1
+
 for entry in *; do
     if [[ -d $entry ]]; then  <1>
 
@@ -1663,6 +1682,7 @@ done
 
 
 cd $1
+
 for entry in *; do
     if [[ -d $entry ]]; then
         num_files=$(find $entry -type f | wc -l)  <1>
@@ -1685,15 +1705,16 @@ done
 
 
 cd $1
+printf "%-30s | %10s | %16s\n" "Name" "# of files" "disk space used"  <1>
 for entry in *; do
     if [[ -d $entry ]]; then
         num_files=$(find $entry -type f | wc -l)
         used_space=$(du -hs $entry | cut -f1)
-        echo "Unterverzeichnis $entry enthält $num_files Dateien und belegt $used_space Plattenplatz"  <1>
+        printf "%-30s | %10d | %16s\n" $entry $num_files $used_space  <1>
     fi
 done
 ----
-<1> Ausgabe pro Unterverzeichnis
+<1> Ausgabe pro Unterverzeichnis (mit Überschrift)
 
 
 <<<
@@ -1702,33 +1723,29 @@ done
 ----
 #!/bin/bash
 if [[ $# != 1 ]]; then  <1>
-    echo "Aufruf: $0 <Verzeichnis>"  <2>
+    printf "Aufruf: %s <Verzeichnis>\n" $0  <2>
     exit 1  <3>
 fi
 cd $1 || exit 1  <4>
+printf "%-30s | %10s | %16s\n" "Name" "# of files" "disk space used"
 for entry in *; do
     if [[ -d $entry ]]; then
         num_files=$(find $entry -type f | wc -l)
         used_space=$(du -hs $entry | cut -f1)
-        echo "Unterverzeichnis $entry enthält $num_files Dateien und belegt $used_space Plattenplatz"
+        printf "%-30s | %10d | %16s\n" $entry $num_files $used_space
     fi
 done
 ----
 <1> Wurde das Skript mit einem Argument aufgerufen (`$#` enthält die Anzahl der Argument)?
 <2> `$0` ist der Name des Skripts, so wie es vom Benutzer aufgerufen wurde.
 <3> Beenden des Skripts mit dem _Exit Status_ 1
-<4> Wenn `cd` fehlschlägt (weil das Verzeichnis nicht existiert oder der Benutzer keine Berechtigung hat) wird `exit` ausgeführt (Abkürzung für `if ! cd ...`).
+<4> Wenn `cd` fehlschlägt (weil das Verzeichnis nicht existiert oder der Benutzer keine Berechtigung hat) wird `exit` ausgeführt (Abkürzung für `if ! cd $1; then...`).
 
 
 <<<
-== Beispiel 2 - Logdateien überwachen
+== Beispiel 2 - Logdatei überwachen
 [.step]
 * **Aufgabe**: Eine Logdatei soll überwacht und beim Auftreten einer bestimmten Meldung ein Befehl ausgeführt werden.
-* **Inhalte**:
-[.step]
-** `while`-Schleife
-** Ausgabe eines Programms zeilenweise einlesen
-** Exit-Status von Befehlen überprüfen
 
 
 <<<
@@ -1757,7 +1774,7 @@ done < <(tail -f "$1")  <2>
 
 
 while IFS= read -r line; do
-    if printf '%s' "$line" | grep "$2"; then  <1>
+    if printf '%s' "$line" | grep -q "$2"; then  <1>
 
 
     fi
@@ -1774,7 +1791,7 @@ done < <(tail -f "$1")
 
 
 while IFS= read -r line; do
-    if printf '%s' "$line" | grep "$2"; then
+    if printf '%s' "$line" | grep -q "$2"; then
         printf "String '%s' in Logdatei %s gefunden\n" "$2" "$1"
         ping -c1 localhost  <1>
     fi
@@ -1789,15 +1806,17 @@ done < <(tail -f "$1")
 ----
 #!/bin/bash
 set -o errexit  <1>
-set -o pipefail
+set -o pipefail  <2>
 while IFS= read -r line; do
-    if printf '%s' "$line" | grep "$2"; then
+    if printf '%s' "$line" | grep -q "$2"; then
         printf "String '%s' in Logdatei %s gefunden\n" "$2" "$1"
-        ping -c1 localhost
+        ping -c1 localhost || true  <3>
     fi
 done < <(tail -f "$1")
 ----
 <1> Skript wird automatisch beendet wenn ein Befehl fehlschlägt (Exit-Status > 0, siehe auch https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html[hier]), hilfreich um Skripte robuster zu machen.
+<2> Der Status einer Pipeline ist jetzt > 0 wenn der Status eines Befehls > 0 ist, nicht mehr der Status des letzten Befehls.
+<3> Fehler von `ping` müssen jetzt mit `|| true` ignoriert werden damit das Skript weiterläuft.
 
 
 <<<
@@ -1834,7 +1853,7 @@ done < <(tail -f "$1")
 [.step]
 ** Konfigurationsdateien für die Konfiguration der Interfaces, Dateiname(n) und Format sind abhängig von der Linux-Distribution (z. B. Ubuntu / Debian: `/etc/network/interfaces`, RedHat / CentOS / Fedora: `/etc/sysconfig/network-scripts/ifcfg-ethX`) bzw. der zur Verwaltung des Netzwerks verwendeten Software (z. B. https://wiki.archlinux.org/title/NetworkManager[_NetworkManager_] oder https://wiki.archlinux.org/title/Systemd-networkd[_systemd-networkd_]).
 ** Zuordnung von Host- / Rechnernamen zu IP-Adressen in der Datei `/etc/hosts` (heute nur noch selten genutzt)
-** Datei `/etc/resolv.conf` für die Konfiguration der DNS-Server.
+** Datei `/etc/resolv.conf` für die Konfiguration der DNS-Server (neben anderen Quellen).
 
 
 <<<
@@ -1856,7 +1875,7 @@ done < <(tail -f "$1")
 | Erreichbarkeit eines Rechners im Netz prüfen | `ping <Hostname oder IP-Adresse>`
 | alle Netzwerkverbindungen und offene Ports auf dem lokalen Rechner mit den zugehörigen Prozessen auflisten | `netstat -pan` oder `ss -pan`
 | nur offene (im Zustand _LISTEN_) TCP- bzw. UDP-Ports auf dem lokalen Rechner mit den zugehörigen Prozessen auflisten | `netstat / ss -tlpn` bzw. `netstat / ss -ulpn`
-| IP-Adresse zu einem Host- / Rechnernamen ermitteln ("Namen auflösen") | `host <Hostname>` (nur DNS) oder `getent hosts <Hostname>` (auch `/etc/hosts` und andere Quellen wie `systemd-resolved`)
+| IP-Adresse zu einem Host- / Rechnernamen ermitteln ("Namen auflösen") | `host <Hostname>` (nur DNS und nur der / die Server in `/etc/resolv.conf`) oder `getent ahosts <Hostname>` (auch `/etc/hosts` und andere Quellen wie `systemd-resolved`)
 |===
 
 
@@ -1865,9 +1884,9 @@ done < <(tail -f "$1")
 [.step]
 * Die _Secure Shell_ (SSH) ermöglicht das Arbeiten auf einem über das Netzwerk verbundenen Rechner.
 * Man kann sich einloggen und interaktiv (in der Shell) arbeiten oder einzelne Befehle ausführen: `ssh <Benutzer>@<Hostname oder IP-Adresse> [<Befehl>]`
-* Authentifizierung erfolgt mit Password oder einem kryptografischen Schlüssel.
+* Authentifizierung erfolgt mit Password oder einem kryptografischen Schlüssel (empfohlen).
 [.step]
-** Man erzeugt sich ein Schlüsselpaar, bestehend aus einem öffentlichen und einem privaten Schlüssel mit dem Befehl `ssh-keygen` => die Dateien `id_rsa` (privat) und `id_rsa.pub` (öffentlich) im Verzeichnis `~/.ssh/`.
+** Man erzeugt sich ein Schlüsselpaar, bestehend aus einem öffentlichen und einem privaten Schlüssel mit dem Befehl `ssh-keygen` => die Dateien `id_xxx` (privat) und `id_xxx.pub` (öffentlich) im Verzeichnis `~/.ssh/`.
 ** Den privaten Schlüssel muss man geheim halten (Berechtigung 0700 für das Verzeichnis und 0600 für die Datei) und man sollte ihn mit einer _Passphrase_ sichern.
 ** Der öffentliche Schlüssel muss in die Datei `~/.ssh/authorized_keys` auf dem **Zielrechner** eingetragen werden (kann mit dem Befehl `ssh-copy-id` gemacht werden).
 * Auch Rechner (Hosts) besitzen ein Schlüsselpaar, der öffentliche Schlüssel wird beim ersten Einloggen automatisch in die lokale Datei `~/.ssh/known_hosts` eingetragen.
@@ -1937,11 +1956,21 @@ $ scp <lokale Datei> <Benutzer>@<Hostname oder IP-Adresse>:<Pfad auf dem Zielrec
 [.text-left]
 **Aufgaben:**
 [.step]
+ifeval::["{variant}" == "mvhs"]
+* Bitten Sie Ihren Nachbarn, die IP-Adresse seiner VM zu ermitteln.
+* Prüfen Sie, ob diese IP-Adresse erreichbar ist.
+* Bitten Sie Ihren Nachbarn zu prüfen, ob der TCP-Port für SSH (22) in seiner VM geöffnet ist.
+* Loggen Sie sich mit SSH und Benutzer / Passwort ("mvhs" / "mvhs123") in der VM Ihres Nachbarn ein.
+* Erstellen Sie sich ein SSH-Schlüsselpaar, kopieren Sie den öffentlichen Schlüssel auf die VM Ihres Nachbarn und loggen Sie sich mit dem SSH-Schlüssel ein.
+* Kopieren Sie eine Datei auf die VM Ihres Nachbarn.
+endif::[]
+ifeval::["{variant}" == "allianz"]
 * Logge dich auf dem Spiel-Server ein und ermittle seine IP-Adresse.
 * Prüfe, ob diese IP-Adresse erreichbar ist.
 * Prüfe, ob der TCP-Port für SSH (22) auf dem Spiel-Server geöffnet ist.
 * Erstelle dir ein SSH-Schlüsselpaar, kopiere den öffentlichen Schlüssel auf den Spiel-Server und logge dich mit dem SSH-Schlüssel ein.
 * Kopiere eine Datei auf den Spiel-Server.
+endif::[]
 
 
 <<<
@@ -1965,16 +1994,16 @@ $ scp <lokale Datei> <Benutzer>@<Hostname oder IP-Adresse>:<Pfad auf dem Zielrec
 
 
 <<<
-== Starten und Stoppen eines Systems - Run Levels
-[cols="1,1,3"]
+== Starten und Stoppen eines Systems - Run Levels - Targets
+[cols="1,1,1,3"]
 |===
-| Run Level | Name | Beschreibung
+| Run-Level-Nummer | Run-Level-Name | Target | Beschreibung
 
-| 0 | Halt| System ist angehalten / ausgeschaltet.
-| 1 | Single User Mode | System läuft, aber nur mit den notwendigen Diensten und ohne Netzwerk, für Wartungsarbeiten.
-| 3 | Multi User Mode | System läuft mit allen (konfigurierten) Diensten und dem Netzwerk, aber ohne GUI, Standard für Server.
-| 5 | Graphical Mode | wie 3 + GUI (Desktop-Umgebung), Standard für Arbeitsrechner
-| 6 | Reboot | System wird gebootet.
+| 0 | Halt| Poweroff | System ist angehalten / ausgeschaltet.
+| 1 | Single-User Mode | Rescue | System läuft, aber nur mit den notwendigen Diensten und ohne Netzwerk, für Wartungsarbeiten.
+| 2, 3, 4 | Multi-User Mode | Multi-User | System läuft mit allen (konfigurierten) Diensten und dem Netzwerk, aber ohne GUI, Standard für Server.
+| 5 | Graphical Mode | Graphical | wie 3 + GUI (Desktop-Umgebung), Standard für Arbeitsrechner
+| 6 | Reboot | Reboot | System wird gebootet.
 |===
 
 
@@ -1984,9 +2013,10 @@ $ scp <lokale Datei> <Benutzer>@<Hostname oder IP-Adresse>:<Pfad auf dem Zielrec
 * Beim Booten eines Systems wird nach dem Start des Kernels ein Prozess mit der PID 1 gestartet: `systemd` (`launchd` auf macOS). Dieser Prozess
 [.step]
 ** konfiguriert das System (Devices, Netzwerk, Namensauflösung)
-** startet die Dienste (Dämonen), die im Verzeichnis `/etc/systemd/system` bzw. `/etc/systemd/user` für jeden Run Level / jedes Target konfiguriert sind (als symbolische Links in einem Verzeichnis `<Name des Targets>.wants/`).
-** stoppt diese Dienste wieder, wenn das zugehörige Run Level / Target verlassen wird
-** startet Dienste im Fehlerfall (Prozess hat sich beendet) automatisch neu
+** startet die Dienste (Dämonen), die im Verzeichnis `/etc/systemd/system` für jedes Target konfiguriert sind (als symbolische Links in einem Unterverzeichnis `<Name des Targets>.wants/`).
+** stoppt diese Dienste wieder, wenn das zugehörige Target verlassen wird
+** überwacht diese Dienste und startet sie im Fehlerfall (Prozess hat sich beendet) automatisch neu
+* Zusätzlich gibt es einen `systemd`-Prozess pro Benutzer, der Dienste für den Benutzer startet / stoppt, konfiguriert in `/etc/systemd/user` (alle Benutzer) bzw. `~/.config/systemd/user` (pro Benutzer).
 
 
 <<<
@@ -2009,9 +2039,9 @@ $ scp <lokale Datei> <Benutzer>@<Hostname oder IP-Adresse>:<Pfad auf dem Zielrec
 == `systemd` Timers (1)
 [.step]
 * bieten die Möglichkeit, Programme / Skripte periodisch zu bestimmten Zeiten auszuführen (von `systemd`), auch wenn der Benutzer nicht eingeloggt ist
+* ersetzen auf modernen Linux-Systemen die _Cron Jobs_
 * dienen oft dazu, Wartungsarbeiten (z. B. Backups, Löschen von temporären Dateien) automatisch auszuführen
 * werden mit den Rechten des jeweiligen Benutzers ausgeführt
-* ersetzen auf modernen Linux-Systemen die _Cron Jobs_
 
 
 <<<
@@ -2042,9 +2072,10 @@ WantedBy=timers.target
 <<<
 == `systemd` Timers (3)
 [.step]
-* können systemweit (Dateien unter `/usr/lib/systemd/system/`, editieren mit `systemctl edit --full --force <Datei>`) oder für einen Benutzer (Dateien unter `~/.config/systemd/user/`, editieren mit `systemctl --user edit --full --force <Datei>`) angelegt werden
-* Gute Anleitungen: https://wiki.archlinux.org/title/Systemd/Timers und https://unix.stackexchange.com/a/688512
+* Anlegen / editieren mit `systemctl edit --full --force <Datei>` (systemweit, Dateien unter `/usr/lib/systemd/system/`) oder `systemctl --user edit --full --force <Datei>` (für einen Benutzer, Dateien unter `~/.config/systemd/user/`)
+* Aktivieren mit `systemctl [--user] enable --now <Name>.timer`, Status anzeigen mit `systemctl [--user] status <Name>.timer`
 * Ausgaben (Standardausgabe / Standardfehlerausgabe) werden vom `journald`-Dämonen gesammelt und können mit `journalctl` angeschaut werden.
+* Gute Anleitungen: https://wiki.archlinux.org/title/Systemd/Timers und https://unix.stackexchange.com/a/688512
 
 
 <<<
@@ -2059,6 +2090,7 @@ WantedBy=timers.target
 | Zeitraum (auch Abkürzungen wie `today`, gleiches Format wie bei den `systemd` Timers) | `--since` (`-S`) / `--until` (`-U`)
 | Dienst | `--unit` (`-u`)
 | _Facility_ (`kern`, `user`, `auth`, ...) | `--facility`
+| _Identifier_ (Programm) | `--identifier` (`-t`)
 | Priorität (von `debug` bis `emerg`) | `--priority` (`-p`)
 |===
 
@@ -2081,7 +2113,7 @@ WantedBy=timers.target
 == Datenträger und Dateisysteme
 [.step]
 * Datenträger (Festplatten, Disk Arrays, CDs / DVDs, USB-Sticks) werden über Gerätedateien (im Verzeichnis `/dev`) angesprochen.
-* Datenträger müssen ein von Linux unterstütztes Dateisystem verwenden (ext4, FAT32, ISO 9660...).
+* Datenträger müssen ein von Linux unterstütztes Dateisystem verwenden (ext4, FAT32, ISO 9660, NTFS...).
 * Das _Einhängen_ (_Mount_) macht den Datenträger als Unterverzeichnis (den _Mount Point_) im Verzeichnisbaum sichtbar, der umgekehrte Vorgang ist das _Aushängen_ (_Unmount_).
 * Folgende Möglichkeiten zum Einhängen:
 [.step]
@@ -2104,7 +2136,7 @@ WantedBy=timers.target
 * Software wird zu einem Paket zusammengefasst (ausführbare Programme, Bibliotheken, Skripte, Konfigurationsdateien) und ggf. für die Distribution angepasst (z. B. Dateipfade).
 * Für jedes Paket werden Abhängigkeiten definiert (welche Pakete zusätzlich benötigt werden), die automatisch mitinstalliert werden (können).
 * Es gibt ein (von der Distribution zur Verfügung gestelltes) _Repository_ mit allen verfügbaren Paketen (auf einem Installationsmedium wie CD / DVD / USB-Stick oder einem Server). Weitere Repositories (z. B. von Open-Source-Projekten oder Software-Herstellern) können hinzugefügt werden.
-* Auf jedem System existiert eine Datenbank mit allen installierten Paketen.
+* Auf jedem System existiert eine Datenbank mit allen installierten Paketen und ihren Versionen.
 * Alle installierten Pakete können mit einen Befehl aktualisiert werden, wobei Abhängigkeiten berücksichtigt werden (z. B. wenn eine bestimmte Software nicht mit der neuesten Version einer Bibliothek funktioniert).
 
 
@@ -2128,7 +2160,8 @@ WantedBy=timers.target
 <<<
 == Troubleshooting (1)
 [.step]
-* Welcher Prozess verwendet am meisten CPU, Speicher, IO-Bandbreite (Platten- oder Netzwerkzugriffe)? `csysdig` (Alternativen: `top`, `htop`, `iotop`, `iftop`, https://github.com/draios/sysdig/wiki/How-to-Install-Sysdig-for-Linux[Anleitung] zum Installieren von Sysdig)
+* Welche Prozesse verwenden viele Ressourcen (CPU, Speicher, IO-Bandbreite (Platten- oder Netzwerkzugriffe))? +
+`csysdig` (Alternativen: `top`, `htop`, `iotop`, `iftop`, https://github.com/draios/sysdig/wiki/How-to-Install-Sysdig-for-Linux[Anleitung] zum Installieren von Sysdig)
 * Welcher Prozess hat eine bestimmte Datei / Netzwerkverbindung (Port) geöffnet? `sysdig` oder `lsof`
 +
 [source,sh]
@@ -2152,8 +2185,10 @@ $ ls -l /proc/12345/fd
 <<<
 == Troubleshooting (2)
 [.step]
-* Wie voll ist ein Datenträger (ein Mount Point)? `df -h <Mount Point>`
-* Wie viel Platz belegt ein Verzeichnis? `du -hs <Verzeichnis>`
+* Wie voll ist ein Datenträger (ein Mount Point)? +
+`df -h <Mount Point>`
+* Wie viel Platz belegt ein Verzeichnis? +
+`du -hs <Verzeichnis>`
 * Welches (Unter-)Verzeichnis belegt den meisten Platz?
 +
 [source,sh]
@@ -2166,8 +2201,10 @@ $ du -h --max-depth 1 <directory> | sort -rh
 == Troubleshooting (3)
 [.step]
 * Wer ist momentan eingeloggt? `who`
-* Historie der Logins eines Benutzers: `last <Benutzername>` (greift auf die binäre Datei `/var/log/wtmp` zu)
-* Welche Befehle hat ein Benutzer ausgeführt? Shell-Historie, die Dateien `.bash_history` bzw. `.zsh_history` in dem Heimatverzeichnis des Benutzers
+* Historie der Logins eines Benutzers: +
+`last <Benutzername>` (greift auf die binäre Datei `/var/log/wtmp` zu)
+* Welche Befehle hat ein Benutzer ausgeführt? +
+Shell-Historie, die Dateien `.bash_history` bzw. `.zsh_history` (mit Zeitstempeln) in dem Heimatverzeichnis des Benutzers oder die Dateien unter `/var/log/audit`, die vom `auditd` geschrieben werden (wenn installiert und entsprechend konfiguriert)
 * Welche Dateien / welche (Unter-)Verzeichnisse wurden zuletzt in einem bestimmten Verzeichnis geändert?
 +
 [source,sh]
@@ -2193,7 +2230,7 @@ head
 ** Informationen zur Hardware wie CPU und Speicher (`/proc/cpuinfo` und `/proc/meminfo`)
 ** Informationen zu den laufenden Prozessen (ein Unterverzeichnis pro Prozess) wie die Befehlszeile, mit der der Prozess gestartet wurde (`/proc/<PID>/cmdline`) und die gesetzen Umgebungsvariablen (`/proc/<PID>/environ`)
 ** zur Laufzeit des Systems änderbare Kernel-Parameter wie z. B. Netzwerk-Einstellungen (`/proc/sys/...`)
-* Dateien können mit `cat` gelesen und mit `echo ... > /proc/sys/...` verändert werden.
+* Dateien können mit `cat` (oder `less`, `head` / `tail`...) gelesen und mit `echo ... > /proc/sys/...` verändert werden.
 
 
 <<<
@@ -2208,7 +2245,7 @@ head
 <<<
 == Weitere Tools für die Administration
 [.step]
-* Grafische Oberflächen: https://webmin.com/[Webmin] oder https://cockpit-project.org/[Cockpit]
+* Grafische Oberflächen (eher geeignet für eine kleine Anzahl von Rechnern): https://webmin.com/[Webmin] oder https://cockpit-project.org/[Cockpit]
 * https://en.wikipedia.org/wiki/Infrastructure_as_code[_Infrastructure as Code_] (eher geeignet für eine grössere Anzahl gleichartiger Rechner): https://www.ansible.com/[Ansible], https://www.chef.io/[Chef], https://www.puppet.com/[Puppet]
 
 
@@ -2228,14 +2265,14 @@ head
 <<<
 == Container
 [.step]
-* sind **virtuelle** Instanzen des Betriebssystems, die alle auf dem gleichen tatsächlich vorhandenen System laufen
+* sind **virtuelle** Instanzen des Betriebssystems, die alle auf dem gleichen tatsächlich vorhandenen System (_Host_) laufen
 [.step]
 ** nutzen alle den gleichen Kernel
-** haben jeweils ein eigenes Dateisystem (dadurch sind unterschiedliche Distributionen möglich)
+** haben jeweils ein eigenes Dateisystem (dadurch sind andere Distributionen als die des Hosts möglich)
 ** haben jeweils einen eigenen _Namensraum_ für Prozesse (PIDs), Benutzer und das Netzwerk => Prozesse und Benutzer scheinen in einem Container "alleine" zu sein.
 * verwendete Ressourcen (CPU, Speicher, Plattenplatz) können limitiert werden
-* werden normalerweise mit Tools wie https://www.docker.com/[_Docker_], https://podman.io/[_Podman_] oder https://github.com/containerd/nerdctl[_nerdctl_] genutzt oder auch https://docs.docker.com/desktop/[_Docker Desktop_] oder https://podman-desktop.io/[_Podman Desktop_]
-* Tools zum Verwalten einer grösseren Anzahl von Containern: https://docs.docker.com/compose/[_Docker Compose_] (eher für eine kleinere Zahl auf einem einzelnen Rechner, z. B. für die Entwicklung) oder https://kubernetes.io/[_Kubernetes_] (eher für eine grössere Zahl auf Clustern von Rechnern)
+* werden normalerweise mit Tools wie https://www.docker.com/[_Docker_], https://podman.io/[_Podman_], https://docs.docker.com/desktop/[_Docker Desktop_] oder https://podman-desktop.io/[_Podman Desktop_] genutzt
+* Tools zum Verwalten von mehreren Containern: https://docs.docker.com/compose/[_Docker Compose_] (eher für eine kleinere Zahl auf einem einzelnen Rechner, z. B. für die Entwicklung) oder https://kubernetes.io/[_Kubernetes_] (eher für eine grössere Zahl auf Clustern von Rechnern)
 
 
 <<<
@@ -2255,6 +2292,21 @@ head
 * können selber erstellt (z. B. mit Docker oder Podman) und lokal gespeichert oder von _Container Registries_ wie z. B. https://hub.docker.com/[_Docker Hub_] heruntergeladen werden.
 * _Dockerfiles_ sind die "Bauanleitungen" für Images
 * Images sind nicht veränderbar => Änderungen in einem laufenden Container werden beim Beenden verworfen.
+
+
+<<<
+== _Optional_: Images bauen
+[.step]
+* Aufbau eines Images (zu installierende Software, welche Dateien hinzugefügt werden sollen usw.) wird durch ein Dockerfile beschrieben.
+* Beispiel (siehe die https://docs.docker.com/reference/dockerfile/[Referenz-Dokumentation] für alle Möglichkeiten):
++
+[source,docker]
+----
+FROM fedora:latest
+RUN dnf install -y xyz
+ENTRYPOINT ["sleep", "infinity"]
+----
+* Bauen des Images: `podman build -t <Name> <Verzeichnis>`, man muss das Verzeichnis angeben, in dem das Dockerfile und alle evtl. benötigten Dateien liegen
 
 
 <<<
@@ -2285,31 +2337,11 @@ head
 
 
 <<<
-== _Optional_: Images bauen
-[.step]
-* Aufbau eines Images (zu installierende Software, welche Dateien hinzugefügt werden sollen usw.) wird durch ein Dockerfile beschrieben.
-* Beispiel (siehe die https://docs.docker.com/reference/dockerfile/[Referenz-Dokumentation] für alle Möglichkeiten):
-+
-[source,docker]
-----
-FROM fedora:latest
-RUN dnf install -y xyz
-ENTRYPOINT ["sleep", "infinity"]
-----
-* Bauen des Images: `podman build -t <Name> <Verzeichnis>`, man muss das Verzeichnis angeben, in dem das Dockerfile und alle evtl. benötigten Dateien liegen
-
-
-<<<
 == _Optional_: Demo zu Containern und Images
 
 
 <<<
 == Vielen Dank!
-**Unterlagen als PDF:**
-
-// QR code created with https://www.qrcode-monkey.com/
-image::download-link.de.svg[width=600, align="center"]
-Made with &#x2764;&#xFE0F;, https://asciidoc.org/[_AsciiDoc_], https://asciidoctor.org/[_Asciidoctor_], https://revealjs.com/[_reveal.js_], https://github.com/paxtonhare/demo-magic[_Demo Magic_] and lots of &#x2615;&#xFE0F;
 
 
 <<<
@@ -2365,7 +2397,7 @@ $ sudo journalctl -S today -o json | \
 
 <<<
 == Arbeiten mit Text - Aggregieren
-* **Aufgabe**: Die Logmeldungen, die von `journalctl` ausgegeben werden, sollen nach dem Programm gruppiert und die Anzahl pro Programm absteigend sortiert ausgegeben werden.
+* **Aufgabe**: Die Logmeldungen, die von `journalctl` ausgegeben werden, sollen nach dem Programm / Identifier gruppiert und die Anzahl pro Programm absteigend sortiert ausgegeben werden.
 * **Lösung**:
 ** mit `cut`:
 +
@@ -2397,6 +2429,65 @@ $ sudo journalctl -S today -o json | \
 ----
 
 
+ifeval::["{variant}" == "mvhs"]
+// TODO: an der MVHS testen
+<<<
+== Übung: Arbeiten im Netzwerk (1)
+* **Aufgabe**: Bitten Sie Ihren Nachbarn, die IP-Adresse seiner VM zu ermitteln.
+* **Lösung**:
++
+[source,sh]
+----
+$ ip addr
+----
+
+* **Aufgabe**: Prüfen Sie, ob diese IP-Adresse erreichbar ist.
+* **Lösung**:
++
+[source,sh]
+----
+$ ping 192.168.x.x
+----
+
+* **Aufgabe**: Bitten Sie Ihren Nachbarn zu prüfen, ob der TCP-Port für SSH (22) in seiner VM geöffnet ist.
+* **Lösung**:
++
+[source,sh]
+----
+$ sudo netstat / ss -pan | grep :22  # alle Ports (-a)
+$ sudo netstat / ss -tlpn | grep :22  # filtert nach den relevanten Ports: nur TCP-Ports (-t) im Zustand LISTEN (-l)
+----
+
+
+<<<
+== Übung: Arbeiten im Netzwerk (2)
+* **Aufgabe**: Loggen Sie sich mit SSH und Benutzer / Passwort ("mvhs" / "mvhs123") in der VM Ihres Nachbarn ein.
+* **Lösung**:
++
+[source,sh]
+----
+$ ssh mvhs@192.168.x.x
+----
+
+* **Aufgabe**: Erstellen Sie sich ein SSH-Schlüsselpaar, kopieren Sie den öffentlichen Schlüssel auf die VM Ihres Nachbarn und loggen Sie sich mit dem SSH-Schlüssel ein.
+* **Lösung**:
++
+[source,sh]
+----
+$ ssh-keygen  # Erzeugen eines Schlüsselpaares, Passphrase eingeben
+$ ssh-copy-id mvhs@192.168.x.x  # öffentlichen Schlüssel auf das Zielsystem kopieren
+$ ssh mvhs@192.168.x.x  # *Passphrase*, nicht das Passwort eingeben
+----
+
+* **Aufgabe**: Kopieren Sie eine Datei auf die VM Ihres Nachbarn.
+* **Lösung**:
++
+[source,sh]
+----
+$ scp /etc/hosts mvhs@192.168.x.x:/tmp/
+----
+endif::[]
+ifeval::["{variant}" == "allianz"]
 <<<
 == Übung: Arbeiten im Netzwerk (1)
 * **Aufgabe**: Logge dich auf dem Spiel-Server ein und ermittle seine IP-Adresse.
@@ -2444,3 +2535,4 @@ $ ssh level1@x.x.x.x  # *Passphrase*, nicht das Passwort eingeben
 ----
 $ scp /etc/hosts level1@x.x.x.x:/tmp/
 ----
+endif::[]
